@@ -3,7 +3,11 @@
 import { revalidatePath } from "next/cache";
 
 import { parseAmount } from "@/lib/money";
-import { monthStartDate, parseMonthKey } from "@/lib/month";
+import {
+  isMonthAllowed,
+  monthStartDate,
+  parseMonthKey,
+} from "@/lib/month";
 import { createClient } from "@/lib/supabase/server";
 import {
   emptyActionState,
@@ -74,18 +78,31 @@ export async function deleteExpenseItem(formData: FormData): Promise<void> {
   revalidatePath("/");
 }
 
-export async function ensureMonthSnapshot(monthKey: string): Promise<void> {
-  const month = parseMonthKey(monthKey);
-  const monthDate = monthStartDate(month);
+export async function applyTemplateToMonth(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const monthKey = parseMonthKey(String(formData.get("month") ?? ""));
+  if (!isMonthAllowed(monthKey)) {
+    return { error: "Ce mois n’est pas disponible." };
+  }
+
+  const monthDate = monthStartDate(monthKey);
   const userId = await requireUserId();
   const supabase = await createClient();
 
-  const { error: snapshotError } = await supabase
-    .from("month_snapshots")
-    .insert({ user_id: userId, month: monthDate });
+  const { count, error: countError } = await supabase
+    .from("monthly_items")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .eq("month", monthDate);
 
-  if (snapshotError) {
-    return;
+  if (countError) {
+    return { error: countError.message };
+  }
+
+  if ((count ?? 0) > 0) {
+    return { error: "Ce mois a déjà des lignes." };
   }
 
   const { data: items, error: itemsError } = await supabase
@@ -93,8 +110,12 @@ export async function ensureMonthSnapshot(monthKey: string): Promise<void> {
     .select("id, category_id, label, amount")
     .eq("user_id", userId);
 
-  if (itemsError || !items?.length) {
-    return;
+  if (itemsError) {
+    return { error: itemsError.message };
+  }
+
+  if (!items?.length) {
+    return { error: "Ton modèle est vide." };
   }
 
   const rows = (items as Pick<
@@ -109,7 +130,13 @@ export async function ensureMonthSnapshot(monthKey: string): Promise<void> {
     month: monthDate,
   }));
 
-  await supabase.from("monthly_items").insert(rows);
+  const { error } = await supabase.from("monthly_items").insert(rows);
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath("/");
+  return emptyActionState;
 }
 
 export async function addMonthlyItem(

@@ -48,7 +48,7 @@ export function AppShell({ children, current }: AppShellProps) {
               current === "panel" && "bg-wimm-deep text-wimm-soft",
             )}
           >
-            Panneau
+            Modèle
           </Link>
         </div>
       </nav>

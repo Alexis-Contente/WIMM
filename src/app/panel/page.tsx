@@ -30,10 +30,10 @@ export default async function PanelPage() {
       <div className="flex flex-col gap-8 py-4">
         <header className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight">
-            Panneau
+            Modèle
           </h1>
           <p className="text-sm text-muted-foreground">
-            Ces lignes sont recopiées à chaque nouveau mois.
+            Ces lignes peuvent être appliquées à un mois vide.
           </p>
           <p className="pt-2 text-lg font-medium text-wimm-soft">
             {formatEuro(total)}
@@ -49,7 +49,7 @@ export default async function PanelPage() {
           <ItemForm
             categories={categoryList}
             action={addExpenseItem}
-            submitLabel="Ajouter au panneau"
+            submitLabel="Ajouter au modèle"
           />
         )}
 
