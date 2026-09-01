@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeSlash } from "@phosphor-icons/react";
 import { useActionState, useState } from "react";
 
 import {
@@ -86,9 +86,9 @@ export function LoginForm() {
                 }
               >
                 {showPassword ? (
-                  <EyeOff className="size-4" />
+                  <EyeSlash size={16} aria-hidden />
                 ) : (
-                  <Eye className="size-4" />
+                  <Eye size={16} aria-hidden />
                 )}
               </button>
             </div>

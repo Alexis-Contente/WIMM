@@ -1,3 +1,4 @@
+import { SignOut } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import { signOut } from "@/app/auth/actions";
@@ -19,9 +20,10 @@ export function AppShell({ children, current }: AppShellProps) {
         <form action={signOut}>
           <button
             type="submit"
-            className="text-sm text-muted-foreground hover:text-wimm-soft"
+            aria-label="Déconnexion"
+            className="inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-wimm-soft"
           >
-            Déconnexion
+            <SignOut size={22} aria-hidden />
           </button>
         </form>
       </header>

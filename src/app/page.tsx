@@ -1,3 +1,8 @@
+import {
+  ArrowCircleLeft,
+  ArrowCircleRight,
+  TrashSimple,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import {
@@ -70,18 +75,20 @@ export default async function Home({ searchParams }: HomeProps) {
           <div className="flex items-center justify-between gap-3">
             <Link
               href={isMonthAllowed(previous) ? `/?month=${previous}` : "/"}
-              className="text-sm text-muted-foreground hover:text-wimm-soft"
+              aria-label="Précédent"
+              className="inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-wimm-soft"
             >
-              Précédent
+              <ArrowCircleLeft size={26} aria-hidden />
             </Link>
             <h1 className="text-center text-xl font-semibold tracking-tight">
               {formatMonthLabel(monthKey)}
             </h1>
             <Link
               href={isMonthAllowed(next) ? `/?month=${next}` : "/"}
-              className="text-sm text-muted-foreground hover:text-wimm-soft"
+              aria-label="Suivant"
+              className="inline-flex size-10 items-center justify-center rounded-xl text-muted-foreground hover:text-wimm-soft"
             >
-              Suivant
+              <ArrowCircleRight size={26} aria-hidden />
             </Link>
           </div>
           <p className="text-center text-3xl font-semibold text-wimm-soft">
@@ -147,9 +154,10 @@ export default async function Home({ searchParams }: HomeProps) {
                               />
                               <button
                                 type="submit"
-                                className="text-sm text-muted-foreground hover:text-destructive"
+                                aria-label="Retirer"
+                                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive"
                               >
-                                Retirer
+                                <TrashSimple size={20} aria-hidden />
                               </button>
                             </form>
                           </li>

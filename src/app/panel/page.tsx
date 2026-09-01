@@ -1,3 +1,5 @@
+import { TrashSimple } from "@phosphor-icons/react/ssr";
+
 import { deleteExpenseItem, addExpenseItem } from "@/app/expenses/actions";
 import { AppShell } from "@/components/app-shell";
 import { ItemForm } from "@/components/item-form";
@@ -96,9 +98,10 @@ export default async function PanelPage() {
                           <input type="hidden" name="id" value={item.id} />
                           <button
                             type="submit"
-                            className="text-sm text-muted-foreground hover:text-destructive"
+                            aria-label="Supprimer"
+                            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive"
                           >
-                            Supprimer
+                            <TrashSimple size={20} aria-hidden />
                           </button>
                         </form>
                       </li>
