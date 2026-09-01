@@ -21,3 +21,10 @@ export function formatEuro(amount: number): string {
     currency: "EUR",
   }).format(amount);
 }
+
+export function formatAmountInput(value: string | number): string {
+  const amount = toAmount(value);
+  return Number.isInteger(amount)
+    ? String(amount)
+    : amount.toFixed(2);
+}

@@ -1,15 +1,16 @@
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
-  TrashSimple,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import {
   addMonthlyItem,
   deleteMonthlyItem,
+  updateMonthlyItem,
 } from "@/app/expenses/actions";
 import { AppShell } from "@/components/app-shell";
+import { EditableItem } from "@/components/editable-item";
 import { EmptyMonthStart } from "@/components/empty-month-start";
 import { ItemForm } from "@/components/item-form";
 import { formatEuro, toAmount } from "@/lib/money";
@@ -134,33 +135,18 @@ export default async function Home({ searchParams }: HomeProps) {
                     ) : (
                       <ul className="flex flex-col gap-2">
                         {lines.map((item) => (
-                          <li
+                          <EditableItem
                             key={item.id}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-3"
-                          >
-                            <div className="min-w-0">
-                              <p className="truncate font-medium">
-                                {item.label}
-                              </p>
-                              <p className="text-sm text-muted-foreground">
-                                {formatEuro(toAmount(item.amount))}
-                              </p>
-                            </div>
-                            <form action={deleteMonthlyItem}>
-                              <input
-                                type="hidden"
-                                name="id"
-                                value={item.id}
-                              />
-                              <button
-                                type="submit"
-                                aria-label="Retirer"
-                                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:text-destructive"
-                              >
-                                <TrashSimple size={20} aria-hidden />
-                              </button>
-                            </form>
-                          </li>
+                            id={item.id}
+                            label={item.label}
+                            amount={item.amount}
+                            categoryId={item.category_id}
+                            categories={categoryList}
+                            updateAction={updateMonthlyItem}
+                            deleteAction={deleteMonthlyItem}
+                            deleteLabel="Retirer"
+                            submitLabel="Enregistrer"
+                          />
                         ))}
                       </ul>
                     )}

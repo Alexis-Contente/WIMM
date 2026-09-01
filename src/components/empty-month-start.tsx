@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowLeft, Check } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useActionState, useState } from "react";
 
@@ -30,6 +31,19 @@ type EmptyMonthStartProps = {
   templateItems: TemplateLine[];
 };
 
+function BackButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex h-12 items-center gap-2 self-start text-muted-foreground hover:text-wimm-soft"
+    >
+      <ArrowLeft size={22} aria-hidden />
+      Retour
+    </button>
+  );
+}
+
 export function EmptyMonthStart({
   month,
   categories,
@@ -50,13 +64,6 @@ export function EmptyMonthStart({
   if (view === "scratch") {
     return (
       <section className="flex flex-col gap-3">
-        <button
-          type="button"
-          onClick={() => setView("choice")}
-          className="self-start text-sm text-muted-foreground hover:text-wimm-soft"
-        >
-          Retour
-        </button>
         <h2 className="text-sm font-medium uppercase tracking-wide text-muted-foreground">
           Ajouter ce mois-ci
         </h2>
@@ -66,6 +73,7 @@ export function EmptyMonthStart({
           month={month}
           submitLabel="Ajouter au mois"
         />
+        <BackButton onClick={() => setView("choice")} />
       </section>
     );
   }
@@ -128,26 +136,27 @@ export function EmptyMonthStart({
               {state.error}
             </p>
           ) : null}
-          <button
-            type="submit"
-            disabled={pending}
-            className={cn(
-              buttonVariants({ size: "touch" }),
-              "rounded-xl border-0 bg-wimm-gradient text-black",
-            )}
-          >
-            {pending ? "Application…" : "Confirmer"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setView("choice")}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "touch" }),
-              "rounded-xl",
-            )}
-          >
-            Retour
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setView("choice")}
+              aria-label="Retour"
+              className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl text-muted-foreground hover:text-wimm-soft"
+            >
+              <ArrowLeft size={26} aria-hidden />
+            </button>
+            <button
+              type="submit"
+              disabled={pending}
+              aria-label="Confirmer"
+              className={cn(
+                buttonVariants({ size: "touch" }),
+                "flex-1 rounded-xl border-0 bg-wimm-gradient text-black",
+              )}
+            >
+              <Check size={24} aria-hidden />
+            </button>
+          </div>
         </form>
       </div>
     );
@@ -177,10 +186,7 @@ export function EmptyMonthStart({
       <button
         type="button"
         onClick={() => setView("scratch")}
-        className={cn(
-          buttonVariants({ variant: "outline", size: "touch" }),
-          "rounded-xl",
-        )}
+        className="h-12 text-sm text-muted-foreground hover:text-wimm-soft"
       >
         Partir de zéro
       </button>

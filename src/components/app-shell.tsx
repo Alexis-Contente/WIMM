@@ -1,4 +1,8 @@
-import { SignOut } from "@phosphor-icons/react/ssr";
+import {
+  CalendarBlank,
+  Copy,
+  SignOut,
+} from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 
 import { signOut } from "@/app/auth/actions";
@@ -40,6 +44,11 @@ export function AppShell({ children, current }: AppShellProps) {
               current === "month" && "bg-wimm-deep text-wimm-soft",
             )}
           >
+            <CalendarBlank
+              size={20}
+              weight={current === "month" ? "fill" : "regular"}
+              aria-hidden
+            />
             Mois
           </Link>
           <Link
@@ -50,6 +59,11 @@ export function AppShell({ children, current }: AppShellProps) {
               current === "panel" && "bg-wimm-deep text-wimm-soft",
             )}
           >
+            <Copy
+              size={20}
+              weight={current === "panel" ? "fill" : "regular"}
+              aria-hidden
+            />
             Modèle
           </Link>
         </div>

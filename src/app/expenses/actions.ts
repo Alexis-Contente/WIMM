@@ -60,6 +60,45 @@ export async function addExpenseItem(
   return emptyActionState;
 }
 
+export async function updateExpenseItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const id = String(formData.get("id") ?? "");
+  const categoryId = String(formData.get("category_id") ?? "");
+  const label = readLabel(formData);
+  const amount = parseAmount(formData.get("amount"));
+
+  if (!id || !categoryId || !label || amount === null) {
+    return { error: "Libellé et montant valides requis." };
+  }
+
+  const userId = await requireUserId();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("expense_items")
+    .update({
+      category_id: categoryId,
+      label,
+      amount,
+    })
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id");
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  if (!data?.length) {
+    return { error: "Ligne introuvable." };
+  }
+
+  revalidatePath("/panel");
+  revalidatePath("/");
+  return emptyActionState;
+}
+
 export async function deleteExpenseItem(formData: FormData): Promise<void> {
   const id = String(formData.get("id") ?? "");
   if (!id) {
@@ -165,6 +204,44 @@ export async function addMonthlyItem(
 
   if (error) {
     return { error: error.message };
+  }
+
+  revalidatePath("/");
+  return emptyActionState;
+}
+
+export async function updateMonthlyItem(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  const id = String(formData.get("id") ?? "");
+  const categoryId = String(formData.get("category_id") ?? "");
+  const label = readLabel(formData);
+  const amount = parseAmount(formData.get("amount"));
+
+  if (!id || !categoryId || !label || amount === null) {
+    return { error: "Libellé et montant valides requis." };
+  }
+
+  const userId = await requireUserId();
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("monthly_items")
+    .update({
+      category_id: categoryId,
+      label,
+      amount,
+    })
+    .eq("id", id)
+    .eq("user_id", userId)
+    .select("id");
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  if (!data?.length) {
+    return { error: "Ligne introuvable." };
   }
 
   revalidatePath("/");
